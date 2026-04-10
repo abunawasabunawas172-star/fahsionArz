@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StyleArz - Toko Fashion Online</title>
+  <link rel="stylesheet" href="kode.css" />
+</head>
+<body>
+
+  <!-- =============================================5
+       SOAL 1: Struktur HTML5 Semantik (5 tag semantik)
+       header, nav, main, section, footer
+       ============================================= -->
+
+  <!-- TAG SEMANTIK 1: <header> -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">👗</span>
+        <span class="logo-text">StyleArz</span>
+      </div>
+      <!-- TAG SEMANTIK 2: <nav> -->
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="#beranda" class="active">Beranda</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#katalog">Katalog</a></li>
+          <li><a href="#beli">Beli</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <!-- TAG SEMANTIK 3: <main> -->
+  <main>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+      <div class="hero-content">
+        <h1>Fashion Terkini,<br>Harga Terjangkau</h1>
+        <p>Temukan koleksi pakaian trendi pilihan kami — dari kasual santai hingga formal elegan.</p>
+        <div class="hero-buttons">
+          <a href="#produk" class="btn btn-primary">Lihat Koleksi</a>
+          <a href="#beli" class="btn btn-outline">Beli Sekarang</a>
+        </div>
+      </div>
+      <div class="hero-image">🛍️</div>
+    </section>
+
+    <!-- =============================================
+         SOAL 2: Kartu Produk dengan Flexbox + Media Query
+         ============================================= -->
+    <!-- TAG SEMANTIK 4: <section> -->
+    <section id="produk" class="products-section">
+      <h2 class="section-title">Produk Unggulan</h2>
+      <p class="section-subtitle">Koleksi terbaik kami untuk kamu</p>
+
+      <div class="product-grid" id="staticProducts">
+        <!-- Kartu 1 -->
+        <article class="product-card">
+          <div class="product-badge">Bestseller</div>
+          <div class="product-img">👔</div>
+          <div class="product-info">
+            <span class="product-category">Pria</span>
+            <h3 class="product-name">Kemeja Slim Fit Premium</h3>
+            <p class="product-desc">Kemeja formal berbahan katun premium dengan potongan slim fit yang elegan.</p>
+            <div class="product-footer">
+              <span class="product-price">Rp 259.000</span>
+              <button class="btn-cart" onclick="addToCart('Kemeja Slim Fit Premium')">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kartu 2 -->
+        <article class="product-card">
+          <div class="product-badge new">Baru</div>
+          <div class="product-img">👗</div>
+          <div class="product-info">
+            <span class="product-category">Wanita</span>
+            <h3 class="product-name">Dress Floral Musim Panas</h3>
+            <p class="product-desc">Dress cantik bermotif bunga untuk tampilan segar dan feminin setiap hari.</p>
+            <div class="product-footer">
+              <span class="product-price">Rp 199.000</span>
+              <button class="btn-cart" onclick="addToCart('Dress Floral Musim Panas')">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Kartu 3 -->
+        <article class="product-card">
+          <div class="product-badge sale">Sale</div>
+          <div class="product-img">👖</div>
+          <div class="product-info">
+            <span class="product-category">Unisex</span>
+            <h3 class="product-name">Jeans Stretch Comfort</h3>
+            <p class="product-desc">Jeans berbahan stretch yang nyaman dipakai seharian, cocok untuk semua aktivitas.</p>
+            <div class="product-footer">
+              <span class="product-price">Rp 349.000</span>
+              <button class="btn-cart" onclick="addToCart('Jeans Stretch Comfort')">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SOAL 3: Form Pembelian Produk
+         5 jenis input: text, email, number, select, radio
+         ============================================= -->
+    <section id="beli" class="form-section">
+      <div class="form-container">
+        <div class="form-header">
+          <h2>Form Pembelian Produk</h2>
+          <p>Isi data di bawah ini untuk melanjutkan pembelian</p>
+        </div>
+
+        <form id="orderForm" class="order-form" novalidate>
+
+          <!-- INPUT 1: text -->
+          <div class="form-group">
+            <label for="nama">Nama Lengkap <span class="required">*</span></label>
+            <input
+              type="text"
+              id="nama"
+              name="nama"
+              placeholder="Masukkan nama lengkap Anda"
+              required
+              minlength="3"
+              autocomplete="name"
+            />
+            <span class="error-msg" id="namaError"></span>
+          </div>
+
+          <!-- INPUT 2: email -->
+          <div class="form-group">
+            <label for="email">Alamat Email <span class="required">*</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="contoh@email.com"
+              required
+              autocomplete="email"
+            />
+            <span class="error-msg" id="emailError"></span>
+          </div>
+
+          <!-- INPUT 3: number -->
+          <div class="form-group">
+            <label for="telepon">Nomor Telepon <span class="required">*</span></label>
+            <input
+              type="number"
+              id="telepon"
+              name="telepon"
+              placeholder="Masukkan nomor telepon (contoh: 081234567890)"
+              required
+              min="1"
+            />
+            <span class="error-msg" id="teleponError"></span>
+          </div>
+
+          <!-- INPUT 4: select -->
+          <div class="form-group">
+            <label for="produk">Produk yang Dipesan <span class="required">*</span></label>
+            <select id="produk" name="produk" required>
+              <option value="">-- Pilih Produk --</option>
+              <option value="kemeja">Kemeja Slim Fit Premium - Rp 259.000</option>
+              <option value="dress">Dress Floral Musim Panas - Rp 199.000</option>
+              <option value="jeans">Jeans Stretch Comfort - Rp 349.000</option>
+              <option value="jaket">Jaket Casual Hoodie - Rp 425.000</option>
+              <option value="tshirt">Kaos Polos Premium - Rp 129.000</option>
+            </select>
+            <span class="error-msg" id="produkError"></span>
+          </div>
+
+          <!-- INPUT 5: radio -->
+          <div class="form-group">
+            <label>Metode Pengiriman <span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="pengiriman" value="reguler" required />
+                <span class="radio-custom"></span>
+                Reguler (3–5 hari) — Gratis
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="pengiriman" value="express" />
+                <span class="radio-custom"></span>
+                Express (1–2 hari) — Rp 25.000
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="pengiriman" value="sameday" />
+                <span class="radio-custom"></span>
+                Same Day — Rp 50.000
+              </label>
+            </div>
+            <span class="error-msg" id="pengirimanError"></span>
+          </div>
+
+          <!-- Checkbox tambahan -->
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="setuju" name="setuju" required />
+              <span class="checkbox-custom"></span>
+              Saya menyetujui <a href="#" class="link">syarat & ketentuan</a> yang berlaku
+            </label>
+            <span class="error-msg" id="setujuError"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" class="btn btn-outline">Reset</button>
+            <button type="submit" class="btn btn-primary">Pesan Sekarang →</button>
+          </div>
+
+        </form>
+
+        <!-- Pesan sukses -->
+        <div class="success-msg" id="successMsg" style="display:none;">
+          ✅ <strong>Pesanan berhasil dikirim!</strong> Kami akan segera menghubungi Anda.
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================
+         SOAL 5: DOM Manipulation — Katalog Dinamis
+         ============================================= -->
+    <section id="katalog" class="catalog-section">
+      <h2 class="section-title">Katalog Dinamis</h2>
+      <p class="section-subtitle">Tambah atau hapus produk secara dinamis (DOM JavaScript)</p>
+
+      <!-- Form tambah item -->
+      <div class="catalog-add-form">
+        <h3>Tambah Produk Baru</h3>
+        <div class="add-form-row">
+          <input type="text" id="newNama" placeholder="Nama Produk" />
+          <input type="text" id="newKategori" placeholder="Kategori (mis. Wanita)" />
+          <input type="number" id="newHarga" placeholder="Harga (Rp)" min="1" />
+          <input type="text" id="newEmoji" placeholder="Emoji (mis. 🧥)" maxlength="2" />
+          <button class="btn btn-primary" onclick="tambahProduk()">+ Tambah</button>
+        </div>
+        <span class="error-msg" id="addError"></span>
+      </div>
+
+      <!-- Daftar produk dinamis -->
+      <div class="product-grid" id="dynamicProducts"></div>
+    </section>
+
+  </main>
+
+  <!-- TAG SEMANTIK 5: <footer> -->
+  <footer id="tentang" class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-icon">👗</span>
+          <span class="logo-text">StyleArz</span>
+        </div>
+        <p>Fashion terkini dengan harga terjangkau untuk semua kalangan.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#beranda">Beranda</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#beli">Beli</a></li>
+          <li><a href="#katalog">Katalog</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Kontak</h4>
+        <p>📧 info@styleArz.id</p>
+        <p>📞 0858-4131-1310</p>
+        <p>📍 Medan, Sumatera Utara</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 StyleArz. Hak cipta dilindungi undang-undang.</p>
+    </div>
+  </footer>
+
+  <!-- Notifikasi toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
